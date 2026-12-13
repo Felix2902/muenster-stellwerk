@@ -2,8 +2,46 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stellwerk Münster Hbf – Multiplayer</title>
 <style>
 :root{color-scheme:dark;--bg:#101820;--panel:#192630;--line:#344754;--muted:#9bb0bd;--green:#42d392;--yellow:#f4c95d;--red:#ff6677;--blue:#6bbcff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2f6;font:14px system-ui,Segoe UI,sans-serif}.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;background:#14212a;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{font-size:19px;font-weight:750}.sub{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,input{background:#263945;color:#eff7fa;border:1px solid #496171;border-radius:6px;padding:8px 11px}button{cursor:pointer}button:hover{background:#355061}button.primary{background:#176a50;border-color:#29936f}button:disabled{opacity:.5;cursor:not-allowed}.layout{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0;padding:10px 12px;border-bottom:1px solid var(--line);color:#c6d6df}.diagram-wrap{overflow:auto;background:#0d151b}.diagram{display:block;width:100%;min-width:1450px;height:auto}.diagram-wrap{max-height:720px;overflow:auto}.platformText{fill:#d8e6ed;font-size:13px}.label{fill:#dce7ec;font-size:14px}.track{stroke:#b8c5cc;stroke-width:4;fill:none}.track2{stroke:#71838e;stroke-width:1.5;fill:none}.route{stroke:var(--green);stroke-width:7;fill:none;opacity:.85}.switch{stroke:#e6c46b;stroke-width:3;fill:none}.signal circle{fill:#4c151c;stroke:#e77b7b;stroke-width:2}.signal.green circle{fill:#145b3e;stroke:#56e3a4}.signal text,.label{fill:#dce7ec;font-size:12px}.signal{cursor:pointer}.signal:hover circle{stroke:#fff;stroke-width:3}.platform{fill:#253743;stroke:#526775}.platformText{fill:#d8e6ed;font-size:12px}.side{display:flex;flex-direction:column;gap:12px}.content{padding:12px}.status{padding:9px;border-radius:6px;background:#22333e;color:#b9cbd4;font-size:12px;margin-bottom:9px}.rowline{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #2d414e}.muted{color:var(--muted)}.good{color:var(--green)}.warn{color:var(--yellow)}.tiny{font-size:11px;color:var(--muted)}.trainlist{display:grid;gap:6px}.train{padding:8px;background:#20313c;border:1px solid #354c5a;border-radius:6px;cursor:pointer}.train.sel{border-color:var(--blue)}.bottom{margin:0 12px 12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px;font-size:12px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #30434e;white-space:nowrap}th{color:#a9bfcb;background:#1c2d37;position:sticky;top:0}tr:hover td{background:#20343f}.tag{padding:3px 6px;border-radius:4px;background:#294657}.footer{padding:8px 14px;color:#91a7b3;font-size:11px}.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:5}.modalbox{max-width:430px;width:100%;background:#192a35;border:1px solid #557080;border-radius:10px;padding:18px}.modalbox h2{margin-top:0}.modalbox input{width:100%;margin:7px 0}.hidden{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+
+/* Kompaktes, sachliches Stellpult-Layout */
+body{background:#090d10;color:#d7dde0;font:12px Arial,Helvetica,sans-serif}
+.top{min-height:38px;padding:5px 10px;background:#11171b;border-bottom:1px solid #39434a;gap:8px}
+.brand{font-size:14px;font-weight:600;letter-spacing:.04em}
+.sub{font-size:10px;color:#8f9ba2}
+.actions{gap:5px}
+button,input{background:#20282e;color:#dce3e7;border:1px solid #56616a;border-radius:2px;padding:5px 8px;font-size:11px}
+button:hover{background:#303b43}
+button.primary{background:#253a32;border-color:#668675}
+.layout{padding:5px;display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:5px}
+.panel{background:#11171b;border:1px solid #39434a;border-radius:0;overflow:hidden}
+.panel h2{font-size:10px;letter-spacing:.06em;padding:5px 7px;background:#1a2228;color:#b8c2c8;border-bottom:1px solid #39434a}
+.diagram-wrap{background:#080c0f;max-height:none;height:calc(100vh - 185px);min-height:470px;overflow:auto}
+.diagram{width:100%;min-width:1700px;height:100%;min-height:700px}
+.side{gap:5px}
+.content{padding:7px}
+.status{padding:5px 7px;border-radius:0;background:#1a242a;color:#c1cbd0;font-size:11px;margin-bottom:6px;border-left:2px solid #71818b}
+.rowline{padding:4px 0;border-bottom:1px solid #29343a}
+.trainlist{gap:2px}
+.train{padding:5px 6px;background:#151e23;border:1px solid #303b42;border-radius:0;font-size:11px}
+.train.sel{border-color:#d0b65f;background:#29281e}
+.tiny{font-size:10px;color:#93a0a7}
+.tag{padding:2px 5px;border-radius:2px;background:#202a30}
+.bottom{margin:0 5px 5px}
+table{font-size:11px}
+th,td{padding:5px 7px}
+th{background:#1a2228}
+.footer{padding:5px 8px}
+.platform{fill:#1b2429;stroke:#59666e}
+.track{stroke:#aeb8bd;stroke-width:3;fill:none}
+.track2{stroke:#5f6b72;stroke-width:1;fill:none}
+.switch{stroke:#c5b16b;stroke-width:2;fill:none}
+.route{stroke:#65c78e;stroke-width:5}
+.signal circle{stroke-width:1.5}
+.signal text,.label{font-family:Arial,Helvetica,sans-serif}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.diagram-wrap{height:65vh}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+
 </style></head><body>
-<header class="top"><div><div class="brand">🚦 STELLWERK MÜNSTER HBF</div><div class="sub">Stellpult-Simulation · 100 Gleise · 300 Abschnitte · Übungsszenario</div></div><div class="actions"><span id="clock" class="tag">12:00:00</span><span id="net" class="tag">Nicht verbunden</span><button onclick="openMulti()">Mehrspieler</button><button onclick="resetGame()">Neustart</button></div></header>
+<header class="top"><div><div class="brand">STELLWERK MÜNSTER HBF</div><div class="sub">Stellpult-Simulation · 100 Gleise · 300 Abschnitte · Übungsszenario</div></div><div class="actions"><span id="clock" class="tag">12:00:00</span><span id="net" class="tag">Nicht verbunden</span><button onclick="openMulti()">Mehrspieler</button><button onclick="resetGame()">Neustart</button></div></header>
 <main class="layout"><section class="panel"><h2>Gleisbild · drei Stellwerksgruppen · Stellpult</h2><div class="diagram-wrap"><svg class="diagram" viewBox="0 0 2400 1650" role="img" aria-label="Großes Stellpult mit 200 Gleisabschnitten"><rect width="2400" height="1650" fill="#0d151b"/><text x="35" y="35" class="label">WEST · Einfahrgruppe</text><text x="1810" y="35" class="label">OST · Ausfahrgruppe</text><text x="900" y="65" class="label">MÜNSTER HBF · 100 GLEISE / 300 ABSCHNITTE</text><g id="trackBase"></g><g id="platforms"></g><g id="switches"></g><g id="routes"></g><g id="signals"></g><g id="trackLabels"></g><text x="35" y="1620" class="label">Spiel-Gleisbild · schematisch, keine reale Stellwerksunterlage</text></svg></div><div class="content"><div class="status" id="message">Wähle einen Zug im Fahrplan und klicke anschließend auf ein Zielsignal, um eine Fahrstraße zu stellen. Grün = Fahrstraße aktiv.</div><div class="actions"><button id="routeBtn" class="primary" onclick="setRoute()" disabled>Fahrstraße stellen</button><button onclick="releaseRoute()">Fahrstraße auflösen</button><span class="tiny" id="selection">Kein Zug ausgewählt</span></div></div></section>
 <aside class="side"><section class="panel"><h2>Bedienplatz / Verbindung</h2><div class="content"><div id="roomStatus" class="status">Du spielst allein. Öffne Mehrspieler, um einen Raum zu erstellen oder beizutreten.</div><div class="rowline"><span>Fahrdienstleiter</span><strong id="player1">Du</strong></div><div class="rowline"><span>Mitspieler</span><strong id="player2" class="muted">wartet …</strong></div><p class="tiny">Host stellt Fahrstraßen. Der zweite Spieler kann beobachten. Spielstand wird synchronisiert, sobald eine Peer-Verbindung besteht.</p></div></section><section class="panel"><h2>Zugmeldungen</h2><div class="content"><div id="trainList" class="trainlist"></div></div></section><section class="panel"><h2>Bedienhinweise</h2><div class="content tiny">1. Zug in der Zugliste auswählen.<br><br>2. Zielsignal am gewünschten Bahnsteig anklicken.<br><br>3. „Fahrstraße stellen“ wählen. Bei Konflikten bleibt das Signal rot.<br><br>4. Nach Ankunft die Fahrstraße auflösen.<br><br>Alle Fahrplanzeiten und Verspätungen sind simuliert.</div></section></aside></main>
 <section class="panel bottom"><h2>Fahrplan · Ankünfte und Abfahrten</h2><div class="tablewrap"><table><thead><tr><th>Zeit</th><th>Zug</th><th>Linie / Betreiber</th><th>Von</th><th>Nach</th><th>Gleis</th><th>Status</th></tr></thead><tbody id="timetable"></tbody></table></div><div class="footer">Fahrten, Uhrzeiten und Verspätungen sind fiktiv. Linien- und Betreiberbezeichnungen dienen als Spielinhalte.</div></section>
